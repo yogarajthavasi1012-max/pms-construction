@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMS Group | Construction & Property Solutions</title>
+<meta name="description" content="PMS Group - Construction, Real Estate, Loan Consulting, Interior and Exterior Solutions.">
+
+<style>
+:root{
+    --primary:#8b1e1e;
+    --primary-dark:#5f1111;
+    --accent:#c99b45;
+    --dark:#222;
+    --text:#555;
+    --light:#f7f5f1;
+    --white:#fff;
+    --border:#e8e3dc;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--dark);
+    line-height:1.65;
+    background:#fff;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+/* TOP BAR */
+.topbar{
+    background:var(--primary-dark);
+    color:#fff;
+    font-size:14px;
+    padding:8px 0;
+}
+.topbar .container{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.topbar a{color:#fff}
+
+/* HEADER */
+header{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.navbar{
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.logo-mark{
+    width:52px;height:52px;
+    display:grid;
+    place-items:center;
+}
+.logo-mark img{width:100%;height:100%;object-fit:contain}
+.logo h1{font-size:22px;color:var(--primary-dark)}
+.logo span{font-size:12px;color:#777;display:block}
+nav{display:flex;align-items:center;gap:28px}
+nav a{
+    font-size:15px;
+    font-weight:600;
+    color:#333;
+}
+nav a:hover{color:var(--primary)}
+.menu-btn{
+    display:none;
+    border:0;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    min-height:520px;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.28)),
+      url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=85")
+      center/cover;
+    display:flex;
+    align-items:center;
+    color:#fff;
+}
+.hero-content{max-width:650px;padding:75px 0}
+.hero .small{
+    color:#e6c77d;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:14px;
+}
+.hero h2{
+    font-size:48px;
+    line-height:1.15;
+    margin:12px 0 18px;
+}
+.hero p{font-size:18px;max-width:600px;color:#f2f2f2}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+    display:inline-block;
+    padding:12px 23px;
+    border-radius:3px;
+    font-weight:700;
+    transition:.25s;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{border:1px solid #fff;color:#fff}
+.btn-outline:hover{background:#fff;color:#222}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 66%);
+    transform:translateX(-120%);
+    transition:transform .7s cubic-bezier(.22,1,.36,1);
+    z-index:-1;
+}
+.btn:hover::before{transform:translateX(120%)}
+.btn-primary{box-shadow:0 10px 24px -8px rgba(139,30,30,.55)}
+.btn-primary:active{transform:translateY(1px)}
+
+/* ================= HERO 3D SCENE ================= */
+.hero{position:relative;overflow:hidden;perspective:1200px}
+.hero-3d{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    transform-style:preserve-3d;
+}
+.hero-watermark{
+    position:absolute;
+    right:-2%;
+    bottom:-14%;
+    font-size:clamp(140px,22vw,360px);
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-6px;
+    color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,.10);
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    user-select:none;
+    filter:blur(.3px);
+}
+.orb{
+    position:absolute;
+    border-radius:50%;
+    will-change:transform;
+    animation:orbFloat 9s ease-in-out infinite;
+}
+.orb::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.25);
+}
+.orb-1{
+    width:230px;height:230px;
+    top:8%;right:16%;
+    background:
+        radial-gradient(circle at 30% 24%,rgba(255,255,255,.95),rgba(255,255,255,.05) 22%,transparent 45%),
+        radial-gradient(circle at 68% 78%,rgba(201,155,69,.55),transparent 62%),
+        radial-gradient(circle at 50% 55%,#3a3a3a 0%,#111 72%,#000 100%);
+    box-shadow:
+        inset -18px -22px 46px rgba(0,0,0,.7),
+        inset 14px 14px 28px rgba(255,255,255,.12),
+        0 40px 70px -15px rgba(0,0,0,.65);
+    animation-delay:0s;
+}
+.orb-2{
+    width:110px;height:110px;
+    top:52%;right:4%;
+    background:
+        radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),rgba(255,255,255,.05) 20%,transparent 42%),
+        radial-gradient(circle at 70% 75%,rgba(139,30,30,.65),transparent 60%),
+        radial-gradient(circle at 50% 50%,#4a4a4a 0%,#161616 75%);
+    box-shadow:
+        inset -10px -12px 26px rgba(0,0,0,.7),
+        inset 8px 8px 16px rgba(255,255,255,.12),
+        0 22px 40px -10px rgba(0,0,0,.6);
+    animation-delay:1.4s;
+}
+.orb-3{
+    width:64px;height:64px;
+    top:24%;right:32%;
+    background:
+        radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),transparent 40%),
+        radial-gradient(circle at 50% 50%,#c99b45 0%,#7c5a1f 80%);
+    box-shadow:
+        inset -6px -8px 16px rgba(0,0,0,.5),
+        0 14px 26px -6px rgba(0,0,0,.55);
+    animation-delay:2.6s;
+}
+.orb-ring{
+    position:absolute;
+    top:6%;right:12%;
+    width:340px;height:340px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.14);
+    animation:ringSpin 30s linear infinite;
+}
+.orb-ring::before{
+    content:"";
+    position:absolute;
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 14px 4px rgba(201,155,69,.7);
+    top:-5px;left:50%;
+    transform:translateX(-50%);
+}
+@keyframes orbFloat{
+    0%,100%{transform:translateY(0) translateX(0)}
+    50%{transform:translateY(-22px) translateX(-8px)}
+}
+@keyframes ringSpin{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+}
+.hero-content{position:relative;z-index:2}
+.hero h2{text-shadow:0 2px 0 rgba(0,0,0,.15),0 18px 40px rgba(0,0,0,.45)}
+.hero-tamil{
+    color:var(--accent);
+    font-size:17px;
+    font-weight:700;
+    margin:-6px 0 14px;
+    font-style:italic;
+}
+
+/* TRUST STRIP */
+.trust-strip{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:20px 0;
+    position:relative;
+    z-index:3;
+}
+.trust-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px 26px;
+}
+.trust-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:12.5px;
+    font-weight:800;
+    color:var(--primary-dark);
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    white-space:nowrap;
+}
+.trust-item .ico{
+    width:32px;height:32px;
+    border-radius:50%;
+    background:var(--light);
+    display:grid;
+    place-items:center;
+    font-size:15px;
+    flex-shrink:0;
+}
+@media(max-width:900px){
+    .hero-3d{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+    .orb,.orb-ring{animation:none}
+}
+
+/* COMMON */
+section{padding:70px 0}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title .eyebrow{
+    color:var(--primary);
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+.section-title h2{
+    font-size:34px;
+    margin:6px 0 10px;
+}
+.section-title p{color:var(--text);max-width:650px;margin:auto}
+
+/* ABOUT */
+.about{background:var(--light)}
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    gap:55px;
+    align-items:center;
+}
+.about-img{
+    position:relative;
+    perspective:1200px;
+}
+.about-img .tilt-inner{
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform .15s ease-out;
+    will-change:transform;
+    box-shadow:0 30px 60px -18px rgba(0,0,0,.35);
+}
+.about-img .tilt-inner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(125deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12) 100%);
+    mix-blend-mode:overlay;
+    pointer-events:none;
+}
+.about-img img{
+    width:100%;
+    height:430px;
+    object-fit:cover;
+    transform:translateZ(0);
+}
+.about-badge{
+    position:absolute;
+    left:-22px;
+    bottom:-22px;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:0 22px 40px -14px rgba(0,0,0,.35);
+    border-radius:6px;
+    padding:18px 22px;
+    transform:translateZ(60px);
+    z-index:2;
+}
+.about-badge strong{
+    display:block;
+    font-size:30px;
+    color:var(--primary);
+    line-height:1;
+}
+.about-badge span{
+    display:block;
+    font-size:12px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    color:#555;
+    margin-top:4px;
+    font-weight:700;
+}
+@media(max-width:900px){
+    .about-badge{left:14px;bottom:14px}
+}
+
+/* TEAM */
+.team{background:#fff}
+.team-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:55px;
+    align-items:center;
+}
+.team-photo{position:relative;perspective:1200px;max-width:380px}
+.team-photo .tilt-inner{
+    position:relative;
+    aspect-ratio:508/730;
+    transform-style:preserve-3d;
+    transition:transform .15s ease-out;
+    will-change:transform;
+    box-shadow:0 30px 60px -18px rgba(0,0,0,.35);
+    border-radius:6px;
+    overflow:hidden;
+}
+.team-photo .tilt-inner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(125deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.10) 100%);
+    mix-blend-mode:overlay;
+    pointer-events:none;
+}
+.team-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 15%;
+    display:block;
+}
+.team-tag{
+    position:absolute;
+    left:-18px;
+    bottom:-18px;
+    background:var(--primary);
+    color:#fff;
+    box-shadow:0 22px 40px -14px rgba(95,17,17,.55);
+    border-radius:6px;
+    padding:16px 20px;
+    transform:translateZ(60px);
+    z-index:2;
+}
+.team-tag strong{display:block;font-size:16px}
+.team-tag span{display:block;font-size:12px;color:#f0d9a8;margin-top:2px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.cred-pills{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+.cred-pill{
+    background:var(--light);
+    border:1px solid var(--border);
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--primary-dark);
+}
+@media(max-width:900px){
+    .team-grid{grid-template-columns:1fr}
+    .team-photo{max-width:280px;margin:0 auto}
+    .team-tag{left:14px;bottom:14px}
+}
+.about-content h2{font-size:34px;margin:8px 0 16px}
+.about-content p{color:var(--text);margin-bottom:16px}
+.check-list{list-style:none;margin:20px 0}
+.check-list li{
+    padding:8px 0 8px 27px;
+    position:relative;
+    color:#444;
+}
+.check-list li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    color:var(--primary);
+    font-weight:800;
+}
+
+/* SERVICES */
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+.service-card{
+    position:relative;
+    border:1px solid rgba(139,30,30,.18);
+    background:linear-gradient(145deg,#fffdf9 0%,#f3e7d3 100%);
+    padding:28px 22px;
+    transition:transform .12s ease-out,box-shadow .25s;
+    transform-style:preserve-3d;
+    will-change:transform;
+    overflow:hidden;
+}
+.service-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 55%);
+    opacity:0;
+    transition:opacity .3s;
+    pointer-events:none;
+}
+.service-card:hover::before{opacity:1}
+.service-card:hover{
+    box-shadow:0 24px 44px -12px rgba(95,17,17,.28);
+    border-color:#c99b45;
+}
+.service-card > *{position:relative;z-index:1}
+.service-icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+.service-card h3{font-size:20px;margin-bottom:10px}
+.service-card p{font-size:14px;color:var(--text)}
+.service-card ul{
+    list-style:none;
+    margin-top:14px;
+}
+.service-card li{
+    font-size:14px;
+    padding:6px 0;
+    border-top:1px solid #eee;
+}
+
+/* SERVICE TABS */
+.services-tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:38px;
+}
+.tab-btn{
+    padding:12px 22px;
+    border-radius:30px;
+    border:1px solid var(--border);
+    background:#fff;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    transition:.25s;
+    color:#444;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:inherit;
+}
+.tab-btn:hover{border-color:var(--accent)}
+.tab-btn.active{
+    background:var(--primary);
+    color:#fff;
+    border-color:var(--primary);
+    box-shadow:0 10px 24px -8px rgba(139,30,30,.45);
+}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:tabIn .4s ease;}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tab-layout{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:0;
+    border:1px solid rgba(139,30,30,.15);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 25px 60px -25px rgba(95,17,17,.25);
+}
+.tab-text{
+    background:linear-gradient(145deg,#fffdf9 0%,#f3e7d3 100%);
+    padding:42px 44px;
+}
+.tab-text h3{font-size:26px;color:var(--primary-dark);margin-bottom:6px}
+.tab-tamil{font-size:14.5px;color:var(--primary);font-weight:700;margin-bottom:22px;font-style:italic}
+.tab-list{list-style:none;columns:2;column-gap:30px}
+.tab-list li{
+    padding:9px 0 9px 24px;
+    position:relative;
+    font-size:14.5px;
+    color:#444;
+    break-inside:avoid;
+    line-height:1.4;
+}
+.tab-list li::before{
+    content:"★";
+    position:absolute;
+    left:0;
+    top:9px;
+    color:var(--accent);
+    font-size:11px;
+}
+.tab-photos{
+    position:relative;
+    display:grid;
+    grid-template-rows:1fr;
+    min-height:100%;
+}
+.tab-photos img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    min-height:340px;
+}
+@media(max-width:900px){
+    .tab-layout{grid-template-columns:1fr}
+    .tab-text{padding:30px 24px}
+    .tab-list{columns:1}
+    .tab-photos img{min-height:220px}
+}
+
+/* SERVICE AREA BACKGROUND */
+#services{
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 8% 15%,rgba(201,155,69,.18),transparent 28%),
+        radial-gradient(circle at 92% 80%,rgba(139,30,30,.10),transparent 30%),
+        linear-gradient(135deg,#fffaf1 0%,#eee1cf 48%,#fff 100%);
+}
+#services::before{
+    content:"";
+    position:absolute;
+    width:420px;height:420px;
+    border-radius:50%;
+    border:1px solid rgba(139,30,30,.08);
+    top:-180px;right:-130px;
+    box-shadow:0 0 0 35px rgba(201,155,69,.025),0 0 0 70px rgba(139,30,30,.025);
+}
+#services::after{
+    content:"";
+    position:absolute;
+    width:300px;height:300px;
+    border-radius:50%;
+    border:1px solid rgba(201,155,69,.12);
+    bottom:-170px;left:-100px;
+}
+#services .container{position:relative;z-index:2}
+
+/* PROJECTS */
+.projects{background:var(--light)}
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+.project{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--border);
+    overflow:hidden;
+    transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;
+}
+.project:hover{
+    transform:translateY(-6px);
+    box-shadow:0 26px 46px -16px rgba(0,0,0,.28);
+}
+.project .img-wrap{overflow:hidden;position:relative}
+.project .img-wrap::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(125deg,rgba(255,255,255,.35) 10%,rgba(255,255,255,0) 32%);
+    opacity:0;
+    transition:opacity .35s;
+}
+.project:hover .img-wrap::after{opacity:1}
+.project img{width:100%;height:230px;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.project:hover img{transform:scale(1.08)}
+.project-content{padding:18px}
+.project-content span{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+.project-content h3{font-size:20px;margin-top:5px}
+.project-content p{color:var(--text);font-size:14px;margin-top:5px}
+
+/* WHY */
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:22px;
+}
+.why .why-icon{font-size:26px;margin-bottom:10px;display:block}
+.why{
+    text-align:center;
+    padding:28px 20px;
+    border:1px solid var(--border);
+}
+.why strong{
+    display:block;
+    color:var(--primary);
+    font-size:20px;
+    margin-bottom:7px;
+}
+.why p{color:var(--text);font-size:14px}
+
+/* CONTACT */
+.contact{background:var(--light)}
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:45px;
+}
+.contact-info h2{font-size:34px;margin:8px 0 15px}
+.contact-info p{color:var(--text);margin-bottom:20px}
+.contact-item{
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+.contact-item strong{display:block;color:var(--primary)}
+.contact-form{
+    background:#fff;
+    padding:30px;
+    border:1px solid var(--border);
+}
+.form-group{margin-bottom:15px}
+.form-group label{
+    display:block;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:5px;
+}
+input,textarea,select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d8d3cb;
+    border-radius:3px;
+    font:inherit;
+    outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--primary)}
+textarea{resize:vertical}
+
+/* FOOTER */
+footer{
+    background:#252525;
+    color:#ddd;
+    padding:42px 0 18px;
+}
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
+}
+footer h3,footer h4{color:#fff;margin-bottom:12px}
+footer p,footer li{font-size:14px;color:#bbb}
+footer ul{list-style:none}
+footer li{padding:4px 0}
+.footer-bottom{
+    border-top:1px solid #444;
+    margin-top:30px;
+    padding-top:16px;
+    text-align:center;
+    font-size:13px;
+    color:#999;
+}
+
+/* SIMPLE FADE */
+.fade{opacity:0;transform:translateY(15px);transition:.6s}
+.fade.show{opacity:1;transform:none}
+
+/* 3D MOTION MOUSE CURSOR */
+.cursor-dot,
+.cursor-ring{
+    position:fixed;
+    left:0;
+    top:0;
+    pointer-events:none;
+    z-index:9999;
+    transform:translate3d(-50%,-50%,0);
+}
+.cursor-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:#c99b45;
+    box-shadow:0 0 14px rgba(201,155,69,.75);
+}
+.cursor-ring{
+    width:38px;height:38px;
+    border:1.5px solid rgba(139,30,30,.65);
+    border-radius:50%;
+    transition:width .2s,height .2s,border-color .2s,background .2s;
+}
+.cursor-ring.active{
+    width:58px;height:58px;
+    border-color:#c99b45;
+    background:rgba(201,155,69,.08);
+}
+@media(max-width:900px){
+    .cursor-dot,.cursor-ring{display:none}
+}
+
+/* MOBILE */
+@media(max-width:900px){
+    nav{
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        background:#fff;
+        border-bottom:1px solid var(--border);
+        padding:15px 4%;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+    nav.open{display:flex}
+    .menu-btn{display:block}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .project-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+    .topbar .container{justify-content:center;text-align:center}
+    .hero{min-height:500px}
+    .hero-content{padding:55px 0}
+    .hero h2{font-size:36px}
+    .hero p{font-size:16px}
+    section{padding:55px 0}
+    .section-title h2,.about-content h2,.contact-info h2{font-size:28px}
+    .services-grid,.project-grid,.footer-grid{grid-template-columns:1fr}
+    .about-img img{height:300px}
+    .project img{height:220px}
+    .contact-form{padding:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="topbar">
+    <div class="container">
+        <div>📧 pmsconstruction@gmail.com</div>
+        <div>📞 <a href="tel:+919944146220">99441 46220</a> &nbsp; | &nbsp; <a href="tel:+918667460400">86674 60400</a></div>
+    </div>
+</div>
+
+<header>
+    <div class="container navbar">
+        <a class="logo" href="#home">
+            <div class="logo-mark"><img src="assets/logo.png" alt="PMS Group logo"></div>
+            <div>
+                <h1>PMS Group</h1>
+                <span>Construction & Property Solutions</span>
+            </div>
+        </a>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+        <nav id="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#team">Team</a>
+            <a href="#projects">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-3d" id="hero3d">
+        <div class="hero-watermark">PMS</div>
+        <div class="orb-ring"></div>
+        <div class="orb orb-1" data-depth="30"></div>
+        <div class="orb orb-2" data-depth="55"></div>
+        <div class="orb orb-3" data-depth="80"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content fade">
+            <div class="small">Construction • Real Estate • Loan Consulting • Interiors</div>
+            <h2>Building Your Vision With Quality & Trust</h2>
+            <p class="hero-tamil">அறத்துடன்... உங்கள் கனவு இல்லம் எங்கள் பொறுப்பு</p>
+            <p>
+                PMS Group brings construction, real estate, loan consulting and interior &
+                exterior design together under one roof — led by Er. P. Silambarasan, Civil Engineer.
+            </p>
+            <div class="buttons">
+                <a class="btn btn-primary" href="#contact">Get a Quote</a>
+                <a class="btn btn-outline" href="#projects">View Gallery</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="trust-strip">
+    <div class="container trust-grid">
+        <div class="trust-item"><span class="ico">🏛️</span> Panchayat Approval</div>
+        <div class="trust-item"><span class="ico">📐</span> DTCP Approved Layouts</div>
+        <div class="trust-item"><span class="ico">🏦</span> All Bank Valuations</div>
+        <div class="trust-item"><span class="ico">✅</span> 100% Satisfaction Guarantee</div>
+        <div class="trust-item"><span class="ico">🛠️</span> 6 Months Free Service</div>
+    </div>
+</div>
+
+<section class="about" id="about">
+    <div class="container about-grid">
+        <div class="about-img fade">
+            <div class="tilt-inner" id="aboutTilt">
+                <img src="assets/gallery-field.jpg" alt="PMS Group - land and construction foundation">
+            </div>
+            <div class="about-badge">
+                <strong>4-in-1</strong>
+                <span>Service Pillars</span>
+            </div>
+        </div>
+        <div class="about-content fade">
+            <div class="section-title" style="text-align:left;margin-bottom:15px">
+                <div class="eyebrow">About PMS Group</div>
+                <h2>Reliable Construction Solutions</h2>
+            </div>
+            <p>
+                PMS Group brings construction, planning, property and interior solutions
+                together under one service. Our goal is to make every stage of a project
+                simple, transparent and professionally managed.
+            </p>
+            <ul class="check-list">
+                <li>Building construction and turnkey works</li>
+                <li>2D planning and 3D elevation solutions</li>
+                <li>Renovation and remodeling</li>
+                <li>Real estate and property assistance</li>
+                <li>Interior, exterior and landscaping works</li>
+                <li>Estimation, costing and project support</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <div class="section-title fade">
+            <div class="eyebrow">What We Do</div>
+            <h2>Our Services</h2>
+            <p>Four complete service pillars, every point covered — tap a tab for the full breakdown.</p>
+        </div>
+
+        <div class="services-tabs fade" id="serviceTabs">
+            <button class="tab-btn active" data-tab="construction">🏗️ Construction</button>
+            <button class="tab-btn" data-tab="realestate">🏘️ Real Estate</button>
+            <button class="tab-btn" data-tab="loan">💰 Loan Consulting</button>
+            <button class="tab-btn" data-tab="interior">🎨 Interior & Exterior</button>
+        </div>
+
+        <div class="fade">
+            <div class="tab-panel active" id="tab-construction">
+                <div class="tab-layout">
+                    <div class="tab-text">
+                        <h3>Construction & Contracting</h3>
+                        <p class="tab-tamil">தரம், நேரம், நம்பிக்கை – எங்கள் கட்டுமானத்தின் அடையாளம்</p>
+                        <ul class="tab-list">
+                            <li>2D Plan</li>
+                            <li>3D Elevation</li>
+                            <li>Turnkey Building Contract</li>
+                            <li>Renovation & Remodeling</li>
+                            <li>Estimation & Costing</li>
+                            <li>Structural Design</li>
+                            <li>Vasthu Planning</li>
+                            <li>Home Loan Assistance</li>
+                            <li>Valuation Certificate</li>
+                            <li>Interior & Exterior Handover</li>
+                        </ul>
+                    </div>
+                    <div class="tab-photos"><img src="assets/service-construction.jpg" alt="Construction site with tower crane"></div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab-realestate">
+                <div class="tab-layout">
+                    <div class="tab-text">
+                        <h3>Real Estate Solutions</h3>
+                        <p class="tab-tamil">நம்பகமான நிலம், நிலையான முதலீடு</p>
+                        <ul class="tab-list">
+                            <li>Residential Properties</li>
+                            <li>Commercial Real Estate</li>
+                            <li>Prime Plots & Land</li>
+                            <li>Luxury Villas</li>
+                            <li>Investment Opportunities</li>
+                            <li>Asset Management</li>
+                            <li>Property Valuation</li>
+                            <li>Legal Documents Assistance</li>
+                            <li>Home Loan Advice</li>
+                            <li>Rental Management</li>
+                            <li>Real Estate Consultation</li>
+                            <li>Buy & Sell Agent</li>
+                        </ul>
+                    </div>
+                    <div class="tab-photos" style="display:flex;flex-direction:column;gap:2px">
+                        <img src="assets/service-realestate.jpg" alt="Luxury villa exterior" style="flex:1">
+                        <img src="assets/gallery-plots.jpg" alt="Prime residential plots" style="flex:1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab-loan">
+                <div class="tab-layout">
+                    <div class="tab-text">
+                        <h3>Loan Consulting</h3>
+                        <p class="tab-tamil">சரியான ஆலோசனை, எளிதான கடன்</p>
+                        <ul class="tab-list">
+                            <li>Personal Loans</li>
+                            <li>Business & MSME Loans</li>
+                            <li>Home Loans & Mortgages</li>
+                            <li>Project Finance</li>
+                            <li>Debt Consolidation</li>
+                            <li>Credit Counseling</li>
+                            <li>Working Capital Loan</li>
+                            <li>Educational Loans</li>
+                            <li>Loan Against Property</li>
+                            <li>Machinery Loans</li>
+                            <li>Balance Transfer (BT) Facility</li>
+                            <li>Overdraft (OD) Facility</li>
+                            <li>Pre-approved Loan Solutions</li>
+                            <li>CIBIL & Credit Score Improvement</li>
+                            <li>Financial Planning & Advisory</li>
+                            <li>Start-up Funding Advice</li>
+                            <li>Quick & Hassle-free Processing</li>
+                            <li>Customised Loan Structuring</li>
+                        </ul>
+                    </div>
+                    <div class="tab-photos"><img src="assets/service-loan.jpg" alt="Loan consulting - savings and property finance"></div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab-interior">
+                <div class="tab-layout">
+                    <div class="tab-text">
+                        <h3>Interior & Exterior Design</h3>
+                        <p class="tab-tamil">உங்கள் இடத்திற்கு அழகு, மதிப்பு</p>
+                        <ul class="tab-list">
+                            <li>Custom Interior Design</li>
+                            <li>False Ceilings & Lighting</li>
+                            <li>Modular Kitchens & Wardrobes</li>
+                            <li>Fine Carpentry & Woodwork</li>
+                            <li>Flooring (Marble, Tile, Wood)</li>
+                            <li>Wall Decor & Painting</li>
+                            <li>Home & Office Furniture</li>
+                            <li>Window Treatments</li>
+                            <li>Turnkey Interior Solutions</li>
+                            <li>Exterior Facade Design</li>
+                            <li>Landscaping & Garden Design</li>
+                            <li>Pavers & Driveways</li>
+                            <li>Outdoor Kitchens & BBQs</li>
+                            <li>Pool & Water Feature Design</li>
+                            <li>Perimeter Walls & Gates</li>
+                            <li>Rooftop Gardens</li>
+                            <li>Sustainable Design Solutions</li>
+                            <li>Exterior Project Management</li>
+                        </ul>
+                    </div>
+                    <div class="tab-photos" style="display:flex;flex-direction:column;gap:2px">
+                        <img src="assets/service-interior.jpg" alt="Modern living room interior" style="flex:1">
+                        <img src="assets/gallery-kitchen.jpg" alt="Modular kitchen design" style="flex:1">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="team" id="team">
+    <div class="container team-grid">
+        <div class="team-photo fade">
+            <div class="tilt-inner" id="teamTilt">
+                <img src="assets/er-silambarasan.jpg" alt="Er. P. Silambarasan, Civil Engineer">
+            </div>
+            <div class="team-tag">
+                <strong>Er. P. Silambarasan</strong>
+                <span>Founder & Civil Engineer</span>
+            </div>
+        </div>
+        <div class="team-content fade">
+            <div class="section-title" style="text-align:left;margin-bottom:15px">
+                <div class="eyebrow">Who You'll Work With</div>
+                <h2>Led By a Qualified Civil Engineer</h2>
+            </div>
+            <p>
+                PMS Group is led by Er. P. Silambarasan, a civil engineer who personally oversees
+                planning, structural design and site execution across every project. From the first
+                2D plan to final handover, the same engineer who designs your home is accountable
+                for how it's built — with Vasthu-compliant planning where required, transparent
+                estimation, and direct communication at every stage.
+            </p>
+            <div class="cred-pills">
+                <span class="cred-pill">Civil Engineer</span>
+                <span class="cred-pill">Loan Consultant</span>
+                <span class="cred-pill">Vasthu Planning</span>
+                <span class="cred-pill">Interior & Exterior Design</span>
+            </div>
+            <a class="btn btn-primary" href="#contact">Talk to Our Engineer</a>
+        </div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <div class="container">
+        <div class="section-title fade">
+            <div class="eyebrow">Our Work</div>
+            <h2>Project Gallery</h2>
+            <p>A look across our four service pillars — construction, real estate, loans and design.</p>
+        </div>
+
+        <div class="project-grid">
+            <article class="project fade">
+                <div class="img-wrap"><img src="assets/service-construction.jpg" alt="Building under construction with tower crane"></div>
+                <div class="project-content">
+                    <span>Construction</span>
+                    <h3>Multi-Storey Structure</h3>
+                    <p>Turnkey RCC construction from foundation to structural completion.</p>
+                </div>
+            </article>
+
+            <article class="project fade">
+                <div class="img-wrap"><img src="assets/service-realestate.jpg" alt="Modern luxury villa exterior"></div>
+                <div class="project-content">
+                    <span>Real Estate</span>
+                    <h3>Luxury Villa</h3>
+                    <p>Contemporary residential elevation ready for move-in.</p>
+                </div>
+            </article>
+
+            <article class="project fade">
+                <div class="img-wrap"><img src="assets/gallery-plots.jpg" alt="DTCP approved residential plots layout"></div>
+                <div class="project-content">
+                    <span>Real Estate</span>
+                    <h3>DTCP Approved Plots</h3>
+                    <p>Planned residential layout with roads and green spaces.</p>
+                </div>
+            </article>
+
+            <article class="project fade">
+                <div class="img-wrap"><img src="assets/service-interior.jpg" alt="Modern living room interior design"></div>
+                <div class="project-content">
+                    <span>Interior</span>
+                    <h3>Living Room Design</h3>
+                    <p>False ceiling, ambient lighting and custom furnishing.</p>
+                </div>
+            </article>
+
+            <article class="project fade">
+                <div class="img-wrap"><img src="assets/gallery-kitchen.jpg" alt="Modular kitchen design"></div>
+                <div class="project-content">
+                    <span>Interior</span>
+                    <h3>Modular Kitchen</h3>
+                    <p>Functional layout with premium cabinetry and finishes.</p>
+                </div>
+            </article>
+
+            <article class="project fade">
+                <div class="img-wrap"><img src="assets/gallery-garden.jpg" alt="Landscaped garden pathway"></div>
+                <div class="project-content">
+                    <span>Exterior</span>
+                    <h3>Landscape & Garden</h3>
+                    <p>Pavers, planting and outdoor design for a finished look.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="section-title fade">
+            <div class="eyebrow">Why PMS Group</div>
+            <h2>Built Around Your Requirements</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why fade">
+                <span class="why-icon">🏛️</span>
+                <strong>Panchayat & DTCP Approved</strong>
+                <p>Fully compliant layouts and approvals for total peace of mind.</p>
+            </div>
+            <div class="why fade">
+                <span class="why-icon">🏦</span>
+                <strong>All Bank Loan & Valuation Support</strong>
+                <p>Assistance securing home loans and valuations with leading banks.</p>
+            </div>
+            <div class="why fade">
+                <span class="why-icon">✅</span>
+                <strong>100% Satisfaction Guarantee</strong>
+                <p>We stand behind our workmanship on every single project.</p>
+            </div>
+            <div class="why fade">
+                <span class="why-icon">🛠️</span>
+                <strong>6 Months Free Service</strong>
+                <p>Complimentary post-handover service and support included.</p>
+            </div>
+            <div class="why fade">
+                <span class="why-icon">🤝</span>
+                <strong>Single-Window Support</strong>
+                <p>Construction, property, loans and design under one roof.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container contact-grid">
+        <div class="contact-info fade">
+            <div class="eyebrow">Get In Touch</div>
+            <h2>Let's Discuss Your Project</h2>
+            <p>
+                Contact PMS Group for construction enquiries, property requirements,
+                planning, estimation and interior or exterior works.
+            </p>
+
+            <div class="contact-item">
+                <strong>Phone</strong>
+                <a href="tel:+919944146220">99441 46220</a> &nbsp; | &nbsp;
+                <a href="tel:+918667460400">86674 60400</a>
+            </div>
+            <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:pmsconstruction@gmail.com">pmsconstruction@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <strong>Service Area</strong>
+                Tamil Nadu
+            </div>
+        </div>
+
+        <div class="contact-form fade">
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="Your phone number">
+                </div>
+                <div class="form-group">
+                    <label>Required Service</label>
+                    <select>
+                        <option>Construction</option>
+                        <option>Real Estate</option>
+                        <option>Loan Consulting</option>
+                        <option>Interior & Exterior</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Project Details</label>
+                    <textarea rows="4" placeholder="Tell us about your requirement"></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <img src="assets/logo.png" alt="PMS Group logo" style="width:44px;height:44px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9">
+                    <h3 style="margin:0">PMS Group</h3>
+                </div>
+                <p>Construction, real estate, loan consulting, interior and exterior solutions — led by Er. P. Silambarasan, Civil Engineer.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#projects">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>99441 46220</p>
+                <p>86674 60400</p>
+                <p>pmsconstruction@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 PMS Group. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("open");
+}
+document.querySelectorAll("#nav a").forEach(link=>{
+    link.addEventListener("click",()=>document.getElementById("nav").classList.remove("open"));
+});
+
+const cursorDot = document.getElementById("cursorDot");
+const cursorRing = document.getElementById("cursorRing");
+let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+let ringX = mouseX, ringY = mouseY;
+
+document.addEventListener("mousemove", e=>{
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.transform = `translate3d(${mouseX}px,${mouseY}px,0) translate(-50%,-50%)`;
+});
+
+function animateCursor(){
+    ringX += (mouseX-ringX)*0.14;
+    ringY += (mouseY-ringY)*0.14;
+    cursorRing.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
+    requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll("a,button,.service-card,.project,.why,input,textarea,select").forEach(el=>{
+    el.addEventListener("mouseenter",()=>cursorRing.classList.add("active"));
+    el.addEventListener("mouseleave",()=>cursorRing.classList.remove("active"));
+});
+
+function submitForm(e){
+    e.preventDefault();
+    alert("Thank you! Your enquiry has been received.");
+}
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add("show");
+    });
+},{threshold:.12});
+
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+
+/* ===== 3D HERO ORB PARALLAX ===== */
+const heroScene = document.getElementById("hero3d");
+const heroSection = document.querySelector(".hero");
+const fineInput = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if(heroScene && heroSection && fineInput && !reduceMotion){
+    const orbs = heroScene.querySelectorAll("[data-depth]");
+    heroSection.addEventListener("mousemove", e=>{
+        const rect = heroSection.getBoundingClientRect();
+        const px = (e.clientX - rect.left)/rect.width - 0.5;
+        const py = (e.clientY - rect.top)/rect.height - 0.5;
+        orbs.forEach(orb=>{
+            const depth = parseFloat(orb.dataset.depth);
+            const moveX = px*depth;
+            const moveY = py*depth;
+            orb.style.setProperty("--pxy", `translate(${moveX}px, ${moveY}px)`);
+            orb.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+        heroScene.style.transform = `rotateY(${px*4}deg) rotateX(${-py*4}deg)`;
+    });
+    heroSection.addEventListener("mouseleave", ()=>{
+        heroScene.style.transform = "rotateY(0deg) rotateX(0deg)";
+        orbs.forEach(orb=> orb.style.transform = "translate(0,0)");
+    });
+}
+
+/* ===== ABOUT IMAGE 3D TILT ===== */
+const aboutTilt = document.getElementById("aboutTilt");
+if(aboutTilt && fineInput && !reduceMotion){
+    const wrap = aboutTilt.closest(".about-img");
+    wrap.addEventListener("mousemove", e=>{
+        const rect = wrap.getBoundingClientRect();
+        const px = (e.clientX - rect.left)/rect.width - 0.5;
+        const py = (e.clientY - rect.top)/rect.height - 0.5;
+        aboutTilt.style.transform = `rotateY(${px*10}deg) rotateX(${-py*10}deg)`;
+    });
+    wrap.addEventListener("mouseleave", ()=>{
+        aboutTilt.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+}
+
+/* ===== TEAM PHOTO 3D TILT ===== */
+const teamTilt = document.getElementById("teamTilt");
+if(teamTilt && fineInput && !reduceMotion){
+    const wrap = teamTilt.closest(".team-photo");
+    wrap.addEventListener("mousemove", e=>{
+        const rect = wrap.getBoundingClientRect();
+        const px = (e.clientX - rect.left)/rect.width - 0.5;
+        const py = (e.clientY - rect.top)/rect.height - 0.5;
+        teamTilt.style.transform = `rotateY(${px*10}deg) rotateX(${-py*10}deg)`;
+    });
+    wrap.addEventListener("mouseleave", ()=>{
+        teamTilt.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+}
+
+/* ===== SERVICE TABS ===== */
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+        document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
+    });
+});
+
+
+if(fineInput && !reduceMotion){
+    document.querySelectorAll(".service-card").forEach(card=>{
+        card.addEventListener("mousemove", e=>{
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left)/rect.width;
+            const py = (e.clientY - rect.top)/rect.height;
+            card.style.setProperty("--mx", `${px*100}%`);
+            card.style.setProperty("--my", `${py*100}%`);
+            const rx = (py - 0.5) * -8;
+            const ry = (px - 0.5) * 8;
+            card.style.transform = `translateY(-7px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener("mouseleave", ()=>{
+            card.style.transform = "translateY(0) perspective(900px) rotateX(0) rotateY(0)";
+        });
+    });
+}
+</script>
+
+</body>
+</html>
